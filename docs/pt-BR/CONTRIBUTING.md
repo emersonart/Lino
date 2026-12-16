@@ -90,7 +90,23 @@ Este repositório adota o **Git Flow**:
 
 ---
 
-## 4. Guias Relacionados
+## 4. Política de Versionamento e Releases
+
+O Lino segue o [Versionamento Semântico (SemVer)](https://semver.org/) (`MAJOR.MINOR.PATCH`):
+
+- **Acúmulo em `develop`**: PRs aceitos acumulam em `develop` e são registrados em `## [Unreleased]` no [CHANGELOG.md](../../CHANGELOG.md). Não gere uma nova tag a cada PR isolado ou alteração apenas de documentação.
+- **`PATCH` (`1.5.x`)**: Correções de bugs, patches de segurança e ajustes de manutenção.
+- **`MINOR` (`1.x.0`)**: Pacotes de novas funcionalidades retrocompatíveis (novos temas, idiomas, melhorias no editor/exportador — os números continuam após `1.9.0` para `1.10.0`, etc.).
+- **`MAJOR` (`x.0.0`)**: Mudanças que quebrem compatibilidade com `.lino.json` ou com o contrato `ThemeManifest` / `ThemeRenderProps`.
+- **Checklist de release** (em `release/vX.Y.Z` criada a partir de `develop`):
+  1. Atualize `"version"` em `package.json` e sincronize `package-lock.json` (`npm install --package-lock-only`).
+  2. Mova os itens de `## [Unreleased]` no `CHANGELOG.md` para `## [X.Y.Z] - AAAA-MM-DD`.
+  3. Execute `npm audit`, `npm run typecheck`, `npm test -- --run` e `npm run build`.
+  4. Faça merge `--no-ff` para `main`, crie a tag anotada `vX.Y.Z` e faça merge `--no-ff` de volta em `develop`.
+
+---
+
+## 5. Guias Relacionados
 
 - [Guia de Criação de Temas](THEMES.md)
 - [Guia Multi-Idioma](I18N.md)
