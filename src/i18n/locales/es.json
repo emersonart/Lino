@@ -171,6 +171,18 @@
       "sectionHeadings": "Títulos de Secciones",
       "resetHeadings": "Restaurar valores del idioma",
       "done": "Listo"
+    },
+    "about": {
+      "createdBy": "Creado por",
+      "about": "Acerca de",
+      "title": "Acerca de Lino",
+      "description": "Un editor de currículums open-source enfocado en privacidad, claridad, edición modular y exportación fiable en PDF directamente desde tu navegador.",
+      "authorLabel": "Autor",
+      "repositoryLabel": "Repositorio",
+      "licenseLabel": "Licencia",
+      "contributeHint": "¿Quieres contribuir con un nuevo tema, traducción o mejora? Visita el repositorio para empezar.",
+      "viewOnGithub": "Ver en GitHub",
+      "close": "Cerrar"
     }
   },
   "resume": {

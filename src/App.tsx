@@ -5,6 +5,7 @@ import { PreviewDesk } from './components/preview/PreviewDesk';
 import { ThemeDrawer } from './components/themes/ThemeDrawer';
 import { ImportModal } from './components/import/ImportModal';
 import { LanguageModal } from './components/settings/LanguageModal';
+import { AboutModal } from './components/about/AboutModal';
 import { exportElementToPdf } from './core/export/pdfExporter';
 import { useResumeStore } from './core/store/useResumeStore';
 
@@ -20,6 +21,7 @@ export const App: React.FC = () => {
   const [importOpen, setImportOpen] = useState(false);
   const [importTab, setImportTab] = useState<'file' | 'paste'>('file');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
 
   // Sync <html lang> with active interface language
@@ -111,6 +113,7 @@ export const App: React.FC = () => {
         onOpenImport={handleOpenImport}
         onOpenThemes={() => setThemesOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
+        onOpenAbout={() => setAboutOpen(true)}
         onExportPdf={() => void handleExportPdf()}
         onPrint={handlePrint}
         isExportingPdf={isExportingPdf}
@@ -123,7 +126,10 @@ export const App: React.FC = () => {
           data-no-print
           className={`${mobileTab === 'editor' ? 'block' : 'hidden'} lg:block`}
         >
-          <EditorPanel onOpenImport={handleOpenImport} />
+          <EditorPanel
+            onOpenImport={handleOpenImport}
+            onOpenAbout={() => setAboutOpen(true)}
+          />
         </div>
 
         {/* Preview Pane (Always shown on desktop; shown on mobile 'preview' tab; always active for print) */}
@@ -164,6 +170,10 @@ export const App: React.FC = () => {
       <LanguageModal
         isOpen={settingsOpen}
         onClose={() => setSettingsOpen(false)}
+      />
+      <AboutModal
+        isOpen={aboutOpen}
+        onClose={() => setAboutOpen(false)}
       />
     </div>
   );
