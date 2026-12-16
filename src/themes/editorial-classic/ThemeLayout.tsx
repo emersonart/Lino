@@ -1,5 +1,6 @@
 import React from 'react';
 import { isCustomSectionId, type SectionId } from '../../core/types/resume';
+import manifest from './manifest.json';
 import {
   formatUrlDisplay,
   getDensityMetrics,
@@ -7,8 +8,9 @@ import {
   getPhotoBorderRadius,
   getRenderableBodySections,
   hasRenderablePhoto,
+  resolveThemeColor,
 } from '../shared';
-import type { ThemeRenderProps } from '../types';
+import type { ThemeManifest, ThemeRenderProps } from '../types';
 
 export const EditorialClassicLayout: React.FC<ThemeRenderProps> = ({
   resume,
@@ -20,6 +22,12 @@ export const EditorialClassicLayout: React.FC<ThemeRenderProps> = ({
   const density = getDensityMetrics(customization.density);
   const scale = getFontScaleFactor(customization.fontScale);
   const accent = customization.accentColor;
+  const headingColor = resolveThemeColor(
+    manifest as ThemeManifest,
+    customization,
+    'headingColor',
+    '#0F1115',
+  );
   const showPhoto = hasRenderablePhoto(resume, customization);
   const bodySections = getRenderableBodySections(resume, visibleSections);
   const { contact, sections } = resume;
@@ -290,7 +298,10 @@ export const EditorialClassicLayout: React.FC<ThemeRenderProps> = ({
       style={{ padding: density.pagePadding }}
     >
       {/* Centered Classical Header */}
-      <header className="text-center pb-4 mb-5 border-b border-[#0F1115]">
+      <header
+        className="text-center pb-4 mb-5 border-b"
+        style={{ borderBottomColor: headingColor }}
+      >
         {showPhoto && contact.photo && (
           <div className="flex justify-center mb-3">
             <img
@@ -302,8 +313,8 @@ export const EditorialClassicLayout: React.FC<ThemeRenderProps> = ({
           </div>
         )}
         <h1
-          className="font-serif font-semibold tracking-tight text-[#0F1115]"
-          style={{ fontSize: fs(28), lineHeight: 1.15 }}
+          className="font-serif font-semibold tracking-tight"
+          style={{ fontSize: fs(28), lineHeight: 1.15, color: headingColor }}
         >
           {contact.fullName || 'Your Name'}
         </h1>

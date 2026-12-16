@@ -16,5 +16,23 @@
     { "label": "Deep Ink", "value": "#0F1115" },
     { "label": "Burgundy", "value": "#7C2D12" },
     { "label": "Proofreader Red", "value": "#D9381E" }
+  ],
+  "colorSlots": [
+    {
+      "key": "headingColor",
+      "label": "Header & name color",
+      "labels": {
+        "en": "Header & name color",
+        "pt-BR": "Cor do nome e cabeçalho",
+        "es": "Color del encabezado"
+      },
+      "defaultValue": "#0F1115",
+      "presets": [
+        { "label": "Classic Ink", "value": "#0F1115" },
+        { "label": "Oxford Navy", "value": "#1E3A5F" },
+        { "label": "Deep Forest", "value": "#1A3C34" },
+        { "label": "Burgundy", "value": "#5B1D1D" }
+      ]
+    }
   ]
 }

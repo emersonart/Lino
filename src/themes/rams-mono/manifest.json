@@ -16,5 +16,23 @@
     { "label": "Braun Ink", "value": "#0F1115" },
     { "label": "Cadet Blue", "value": "#0369A1" },
     { "label": "Olive Tech", "value": "#4D7C0F" }
+  ],
+  "colorSlots": [
+    {
+      "key": "headerBg",
+      "label": "Metadata strip background",
+      "labels": {
+        "en": "Metadata strip background",
+        "pt-BR": "Fundo da barra de contato",
+        "es": "Fondo de metadatos"
+      },
+      "defaultValue": "#F7F8FA",
+      "presets": [
+        { "label": "Technical Gray", "value": "#F7F8FA" },
+        { "label": "Pure White", "value": "#FFFFFF" },
+        { "label": "Warm Paper", "value": "#F5F2EB" },
+        { "label": "Ink Bar", "value": "#161920" }
+      ]
+    }
   ]
 }
