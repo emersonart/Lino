@@ -19,7 +19,9 @@
       "undo": "Undo",
       "redo": "Redo",
       "language": "Language & Region",
-      "exportPdf": "Export PDF"
+      "exportPdf": "Export PDF",
+      "exportingPdf": "Exporting...",
+      "print": "Print"
     },
     "mobileTabs": {
       "editor": "Editor",

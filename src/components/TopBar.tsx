@@ -5,7 +5,9 @@ import {
   FileText,
   FolderOpen,
   Globe,
+  Loader2,
   Palette,
+  Printer,
   Redo2,
   RotateCcw,
   ScanText,
@@ -26,6 +28,8 @@ interface TopBarProps {
   onOpenThemes: () => void;
   onOpenSettings: () => void;
   onExportPdf: () => void;
+  onPrint: () => void;
+  isExportingPdf?: boolean;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -35,6 +39,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenThemes,
   onOpenSettings,
   onExportPdf,
+  onPrint,
+  isExportingPdf = false,
 }) => {
   const { t, localeMeta } = useTranslation();
   const historyPast = useResumeStore((s) => s.historyPast);
@@ -170,6 +176,18 @@ export const TopBar: React.FC<TopBarProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      setFileMenuOpen(false);
+                      onPrint();
+                    }}
+                    className="w-full px-3 py-2 text-left text-body-sm text-on-surface hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <Printer className="w-4 h-4 text-text-secondary" />
+                    <span>{t('ui.topBar.print')}</span>
+                  </button>
+                  <div className="my-1 border-t border-outline" />
+                  <button
+                    type="button"
+                    onClick={() => {
                       resetBlank();
                       setFileMenuOpen(false);
                     }}
@@ -222,10 +240,19 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onExportPdf}
-            className="inline-flex items-center gap-1.5 px-3 lg:px-4 h-9 lg:h-8 bg-primary text-on-primary rounded text-label-lg font-medium hover:bg-primary/90 active:translate-y-px transition-colors duration-100 cursor-pointer"
+            disabled={isExportingPdf}
+            className="inline-flex items-center gap-1.5 px-3 lg:px-4 h-9 lg:h-8 bg-primary text-on-primary rounded text-label-lg font-medium hover:bg-primary/90 active:translate-y-px disabled:opacity-70 disabled:pointer-events-none transition-colors duration-100 cursor-pointer"
           >
-            <Download className="w-4 h-4" />
-            <span>{t('ui.topBar.exportPdf')}</span>
+            {isExportingPdf ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Download className="w-4 h-4" />
+            )}
+            <span>
+              {isExportingPdf
+                ? t('ui.topBar.exportingPdf')
+                : t('ui.topBar.exportPdf')}
+            </span>
           </button>
         </div>
       </div>

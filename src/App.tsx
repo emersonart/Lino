@@ -5,6 +5,7 @@ import { PreviewDesk } from './components/preview/PreviewDesk';
 import { ThemeDrawer } from './components/themes/ThemeDrawer';
 import { ImportModal } from './components/import/ImportModal';
 import { LanguageModal } from './components/settings/LanguageModal';
+import { exportElementToPdf } from './core/export/pdfExporter';
 import { useResumeStore } from './core/store/useResumeStore';
 
 export const App: React.FC = () => {
@@ -19,6 +20,7 @@ export const App: React.FC = () => {
   const [importOpen, setImportOpen] = useState(false);
   const [importTab, setImportTab] = useState<'file' | 'paste'>('file');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
 
   // Sync <html lang> with active interface language
   useEffect(() => {
@@ -73,7 +75,7 @@ export const App: React.FC = () => {
     setImportOpen(true);
   };
 
-  const handleExportPdf = () => {
+  const handlePrint = () => {
     const originalTitle = document.title;
     const cleanName = fullName.trim().replace(/\s+/g, ' ');
     if (cleanName) {
@@ -85,6 +87,22 @@ export const App: React.FC = () => {
     }, 300);
   };
 
+  const handleExportPdf = async () => {
+    const sheetEl = document.querySelector<HTMLElement>('[data-print-sheet]');
+    if (!sheetEl || isExportingPdf) return;
+
+    setIsExportingPdf(true);
+    try {
+      const cleanName = fullName.trim().replace(/\s+/g, ' ');
+      await exportElementToPdf(sheetEl, {
+        fileName: cleanName ? `${cleanName} — Resume` : 'resume',
+        paperSize,
+      });
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-surface-desk text-on-surface">
       <TopBar
@@ -93,7 +111,9 @@ export const App: React.FC = () => {
         onOpenImport={handleOpenImport}
         onOpenThemes={() => setThemesOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
-        onExportPdf={handleExportPdf}
+        onExportPdf={() => void handleExportPdf()}
+        onPrint={handlePrint}
+        isExportingPdf={isExportingPdf}
       />
 
       {/* Desktop Split-Screen & Mobile Tabbed Workspace */}
