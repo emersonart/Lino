@@ -1,0 +1,20 @@
+{
+  "id": "atlas-sidebar",
+  "name": "Atlas Sidebar",
+  "description": "Two-column layout with a high-contrast dark sidebar for contact, skills, and languages.",
+  "author": "Lino Core",
+  "version": "1.0.0",
+  "tags": ["sidebar", "two-column", "photo-ready", "executive"],
+  "layoutType": "sidebar",
+  "supportsPhoto": true,
+  "defaultPhotoShape": "circle",
+  "defaultAccent": "#D9381E",
+  "defaultDensity": "standard",
+  "defaultShowSectionNumbers": false,
+  "accentPresets": [
+    { "label": "Proofreader Red", "value": "#D9381E" },
+    { "label": "Amber Ochre", "value": "#D97706" },
+    { "label": "Teal Slate", "value": "#0F766E" },
+    { "label": "Steel Blue", "value": "#2563EB" }
+  ]
+}
