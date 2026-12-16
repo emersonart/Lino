@@ -105,6 +105,12 @@ npm run dev
 
 ---
 
+## Author
+
+Created and maintained by **Emerson Dantas** ([@emersonart](https://github.com/emersonart)).
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE).

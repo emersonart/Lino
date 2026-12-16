@@ -5,6 +5,7 @@ import {
   FileText,
   FolderOpen,
   Globe,
+  Info,
   Loader2,
   Palette,
   Printer,
@@ -27,6 +28,7 @@ interface TopBarProps {
   onOpenImport: (initialTab?: 'file' | 'paste') => void;
   onOpenThemes: () => void;
   onOpenSettings: () => void;
+  onOpenAbout: () => void;
   onExportPdf: () => void;
   onPrint: () => void;
   isExportingPdf?: boolean;
@@ -38,6 +40,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenImport,
   onOpenThemes,
   onOpenSettings,
+  onOpenAbout,
   onExportPdf,
   onPrint,
   isExportingPdf = false,
@@ -103,7 +106,14 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Main Bar (56px) */}
       <div className="h-14 px-3 lg:px-5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
-          <BrandLogo />
+          <button
+            type="button"
+            onClick={onOpenAbout}
+            title={t('ui.about.title')}
+            className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <BrandLogo />
+          </button>
           <div className="hidden lg:flex items-center gap-1 pl-3 border-l border-outline">
             <button
               type="button"
@@ -195,6 +205,18 @@ export const TopBar: React.FC<TopBarProps> = ({
                   >
                     <RotateCcw className="w-4 h-4 text-text-secondary" />
                     <span>{t('ui.topBar.startBlank')}</span>
+                  </button>
+                  <div className="my-1 border-t border-outline" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFileMenuOpen(false);
+                      onOpenAbout();
+                    }}
+                    className="w-full px-3 py-2 text-left text-body-sm text-on-surface hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <Info className="w-4 h-4 text-text-secondary" />
+                    <span>{t('ui.about.title')}</span>
                   </button>
                 </div>
               )}

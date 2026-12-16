@@ -171,6 +171,18 @@
       "sectionHeadings": "Section Titles",
       "resetHeadings": "Reset to language defaults",
       "done": "Done"
+    },
+    "about": {
+      "createdBy": "Created by",
+      "about": "About",
+      "title": "About Lino",
+      "description": "An open-source, privacy-first resume builder designed for clarity, modular editing, and reliable PDF output directly from your browser.",
+      "authorLabel": "Author",
+      "repositoryLabel": "Repository",
+      "licenseLabel": "License",
+      "contributeHint": "Want to contribute a new theme, translation, or improvement? Visit the repository to get started.",
+      "viewOnGithub": "View on GitHub",
+      "close": "Close"
     }
   },
   "resume": {
