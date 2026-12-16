@@ -1,6 +1,6 @@
 {
   "name": "lino",
-  "version": "1.0.0",
+  "version": "1.5.1",
   "private": false,
   "description": "Open-source modular resume builder with extensible file-based themes, multi-language support, and local PDF/OCR import.",
   "license": "MIT",

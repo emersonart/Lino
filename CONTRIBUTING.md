@@ -90,7 +90,23 @@ This repository follows **Git Flow**:
 
 ---
 
-## 4. Guides
+## 4. Versioning & Release Policy
+
+Lino follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`):
+
+- **Batch changes in `develop`**: Merged PRs accumulate in `develop` and are logged under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md). Do not cut a release tag for every individual PR or docs-only change.
+- **`PATCH` (`1.5.x`)**: Bug fixes, security patches, and maintenance updates.
+- **`MINOR` (`1.x.0`)**: Backwards-compatible feature batches (new themes, new locales, editor or exporter enhancements — minor numbers continue past `1.9.0` to `1.10.0`, etc.).
+- **`MAJOR` (`x.0.0`)**: Breaking changes to `.lino.json` (`version` bump) or the `ThemeManifest` / `ThemeRenderProps` contract.
+- **Release checklist** (on `release/vX.Y.Z` branched from `develop`):
+  1. Update `"version"` in `package.json` and sync `package-lock.json` (`npm install --package-lock-only`).
+  2. Move `## [Unreleased]` items in `CHANGELOG.md` into `## [X.Y.Z] - YYYY-MM-DD`.
+  3. Run `npm audit`, `npm run typecheck`, `npm test -- --run`, and `npm run build`.
+  4. Merge `--no-ff` into `main`, create annotated tag `vX.Y.Z`, and merge `--no-ff` back into `develop`.
+
+---
+
+## 5. Guides
 
 - [Creating & Contributing Themes](docs/THEMES.md)
 - [Adding a New Language](docs/I18N.md)
