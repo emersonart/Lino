@@ -1,6 +1,7 @@
 import React from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink, GitFork, Star, X } from 'lucide-react';
 import { PROJECT_META } from '../../core/config/project';
+import { useGitHubStats } from '../../core/hooks/useGitHubStats';
 import { useTranslation } from '../../i18n/useTranslation';
 import { BrandLogo } from '../BrandLogo';
 
@@ -11,6 +12,7 @@ interface AboutModalProps {
 
 export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
   const { t } = useTranslation();
+  const { stars, forks } = useGitHubStats();
 
   if (!isOpen) return null;
 
@@ -47,6 +49,35 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           <p className="text-body-md text-on-surface leading-relaxed">
             {t('ui.about.description')}
           </p>
+
+          {(stars !== null || forks !== null) && (
+            <div className="flex flex-wrap items-center gap-2">
+              {stars !== null && (
+                <a
+                  href={PROJECT_META.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-muted border border-outline rounded font-mono text-mono-sm text-on-surface hover:border-outline-strong"
+                >
+                  <Star className="w-3.5 h-3.5 text-accent" />
+                  <span>{t('ui.about.starsLabel')}</span>
+                  <span className="font-semibold tabular-nums">{stars}</span>
+                </a>
+              )}
+              {forks !== null && (
+                <a
+                  href={PROJECT_META.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-surface-muted border border-outline rounded font-mono text-mono-sm text-on-surface hover:border-outline-strong"
+                >
+                  <GitFork className="w-3.5 h-3.5 text-text-secondary" />
+                  <span>{t('ui.about.forksLabel')}</span>
+                  <span className="font-semibold tabular-nums">{forks}</span>
+                </a>
+              )}
+            </div>
+          )}
 
           <div className="border border-outline rounded divide-y divide-outline">
             <div className="px-3.5 py-2.5 flex items-center justify-between gap-4">
@@ -102,23 +133,35 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 border-t border-outline bg-surface-muted/50 flex items-center justify-end gap-2">
+        <div className="px-5 py-3.5 border-t border-outline bg-surface-muted/50 flex flex-wrap items-center justify-between gap-2">
           <a
-            href={PROJECT_META.repoUrl}
+            href={PROJECT_META.issuesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 h-9 bg-surface text-on-surface border border-outline rounded text-label-lg font-medium hover:border-outline-strong"
+            className="inline-flex items-center gap-1.5 px-3 h-9 text-label-sm font-medium text-text-secondary hover:text-on-surface"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-text-secondary" />
-            <span>{t('ui.about.viewOnGithub')}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>{t('ui.about.reportIssue')}</span>
           </a>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 h-9 bg-primary text-on-primary rounded text-label-lg font-medium hover:bg-primary/90 cursor-pointer"
-          >
-            {t('ui.about.close')}
-          </button>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={PROJECT_META.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 h-9 bg-surface text-on-surface border border-outline rounded text-label-lg font-medium hover:border-outline-strong group"
+            >
+              <Star className="w-3.5 h-3.5 text-accent" />
+              <span>{t('ui.about.starOnGithub')}</span>
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 h-9 bg-primary text-on-primary rounded text-label-lg font-medium hover:bg-primary/90 cursor-pointer"
+            >
+              {t('ui.about.close')}
+            </button>
+          </div>
         </div>
       </div>
     </div>
