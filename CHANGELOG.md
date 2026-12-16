@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-16
+
+### Fixed
+- Fixed Docker Nginx MIME type mapping for `.mjs` files (`text/javascript`), restoring PDF.js worker loading and PDF/OCR import in containerized deployments.
+- Preserved `server`-level security headers on `index.html` (`expires -1`) and added `blob:` to CSP `script-src` for Tesseract.js worker compatibility.
+
 ## [1.5.2] - 2026-12-16
 
 ### Fixed
