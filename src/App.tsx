@@ -30,7 +30,7 @@ export const App: React.FC = () => {
     document.documentElement.lang = uiLocale;
   }, [uiLocale]);
 
-  // Inject dynamic @page size rule for A4 vs US Letter printing
+  // Inject dynamic @page size & vertical margins for A4 vs US Letter printing
   useEffect(() => {
     const styleId = 'lino-dynamic-page-size';
     let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
@@ -39,8 +39,10 @@ export const App: React.FC = () => {
       styleEl.id = styleId;
       document.head.appendChild(styleEl);
     }
-    styleEl.textContent = `@page { size: ${paperSize === 'letter' ? 'letter' : 'A4'}; margin: 0; }`;
-  }, [paperSize]);
+    const verticalMargin =
+      density === 'compact' ? '10mm' : density === 'comfortable' ? '18mm' : '14mm';
+    styleEl.textContent = `@page { size: ${paperSize === 'letter' ? 'letter' : 'A4'}; margin: ${verticalMargin} 0; }`;
+  }, [paperSize, density]);
 
   // Undo / Redo keyboard shortcuts outside text inputs
   useEffect(() => {
