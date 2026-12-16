@@ -72,7 +72,7 @@ Want to contribute a new theme? Read the **[Theme Authoring Guide](docs/THEMES.m
 ## Quick Start
 
 ### Prerequisites
-- Node.js `>= 20`
+- Node.js `>= 22.13` (Node 24 LTS recommended)
 - npm `>= 10`
 
 ### Setup & Run
