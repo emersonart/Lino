@@ -182,6 +182,11 @@
       "licenseLabel": "Licença",
       "contributeHint": "Quer contribuir com um novo tema, tradução ou melhoria? Acesse o repositório para começar.",
       "viewOnGithub": "Ver no GitHub",
+      "starOnGithub": "Dar estrela no GitHub",
+      "starShort": "Star",
+      "starsLabel": "Estrelas",
+      "forksLabel": "Forks",
+      "reportIssue": "Problemas",
       "close": "Fechar"
     }
   },

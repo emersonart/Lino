@@ -182,6 +182,11 @@
       "licenseLabel": "License",
       "contributeHint": "Want to contribute a new theme, translation, or improvement? Visit the repository to get started.",
       "viewOnGithub": "View on GitHub",
+      "starOnGithub": "Star on GitHub",
+      "starShort": "Star",
+      "starsLabel": "Stars",
+      "forksLabel": "Forks",
+      "reportIssue": "Issues",
       "close": "Close"
     }
   },
