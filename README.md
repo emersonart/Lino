@@ -18,7 +18,7 @@
 
 ## Overview
 
-**Lino** is a local-first, privacy-respecting resume workspace designed for clarity and speed. Edit modular sections on the left, preview calibrated **A4** or **US Letter** output in real time on the right, import existing resumes from **PDF, scanned images (OCR), or plain text**, and export crisp vector PDFs directly from your browser.
+**Lino** is a local-first, privacy-respecting resume workspace designed for clarity and speed. Edit modular sections on the left, preview calibrated **A4** or **US Letter** output in real time on the right, import existing resumes from **PDF, scanned images (OCR), or plain text**, and download calibrated multi-page PDFs directly from your browser.
 
 All data stays on your device — no accounts, no tracking, and no server uploads.
 
@@ -31,7 +31,7 @@ All data stays on your device — no accounts, no tracking, and no server upload
 - **Extensible File-Based Theme Engine**: Drop a theme folder into `src/themes/` and Lino discovers it automatically — customize colors, typography scale, spacing density, paper size, section numbering, and optional profile photos.
 - **Local PDF, Image OCR & Text Import**: Upload embedded-text PDFs, scanned PDFs/images (`PNG`, `JPG`, `WebP`) via client-side OCR, or paste raw resume text to populate sections selectively.
 - **Multi-Language Interface & Content**: Switch interface language (`EN`, `PT-BR`, `ES`) independently from resume section headings and regional date formats (`YYYY`, `MM/YYYY`, `DD.MM.YYYY`).
-- **Portable Projects & Vector PDF Export**: Save and reopen `.lino.json` project files, undo/redo up to 40 steps, and print/export clean vector PDFs.
+- **Portable Projects & Direct PDF Export**: Save and reopen `.lino.json` project files, undo/redo up to 40 steps, and download calibrated A4/US Letter PDFs with smart page-break protection (plus a native Print fallback).
 
 ---
 
