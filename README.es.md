@@ -96,7 +96,7 @@ Edición completa, vista previa de hoja y selección de temas adaptadas para pan
 - Node.js `>= 22.13` (se recomienda Node 24 LTS)
 - npm `>= 10`
 
-### Instalación y Ejecución
+### Instalación y Ejecución (Sin Docker)
 
 ```bash
 git clone https://github.com/emersonart/Lino.git
@@ -104,6 +104,18 @@ cd Lino
 npm install
 npm run dev
 ```
+
+Para publicar en servidor sin Docker, genera los archivos estáticos con `npm run build` y sirve la carpeta `dist/` con cualquier servidor web (Nginx, Caddy, Cloudflare Pages, Vercel, Netlify).
+
+### Opcional: Despliegue con Docker
+
+Lino incluye un contenedor Nginx multi-stage, sin privilegios root, en modo solo lectura, con cabeceras de seguridad y endpoint `/healthz`:
+
+```bash
+docker compose up -d --build
+```
+
+Accede en `http://localhost:8080` (puedes cambiar el puerto con `LINO_PORT=3000 docker compose up -d`). Al publicarlo en internet, colócalo detrás de un proxy inverso con HTTPS/TLS (Caddy, Traefik o Nginx).
 
 ### Scripts Disponibles
 

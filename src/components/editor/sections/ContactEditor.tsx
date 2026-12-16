@@ -2,6 +2,10 @@ import React, { useRef } from 'react';
 import { ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { useResumeStore } from '../../../core/store/useResumeStore';
 import { createId } from '../../../core/utils/id';
+import {
+  MAX_PHOTO_FILE_BYTES,
+  isSafeImageDataUrl,
+} from '../../../core/utils/sanitize';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { TextField } from '../FieldControls';
 
@@ -15,9 +19,15 @@ export const ContactEditor: React.FC = () => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    if (
+      file.size > MAX_PHOTO_FILE_BYTES ||
+      !/^image\/(png|jpe?g|webp)$/i.test(file.type)
+    ) {
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
+      if (typeof reader.result === 'string' && isSafeImageDataUrl(reader.result)) {
         updateContact({
           photo: { dataUrl: reader.result, alt: contact.fullName || 'Profile photo' },
         });

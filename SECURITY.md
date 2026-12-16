@@ -7,9 +7,11 @@
 | `1.x` (latest minor/patch) | ✅ |
 | `< 1.0` | ❌ |
 
-## Privacy & Client-Side Guarantees
+## Privacy & Security Architecture
 
-Lino processes all resume data, PDF parsing, image OCR, and PDF generation locally inside the user's browser. No user documents or personal data are transmitted to remote servers.
+- **100% Client-Side Processing**: Lino processes all resume data, PDF parsing, image OCR, and PDF generation locally inside the user's browser. No user documents or personal data are transmitted to remote servers.
+- **Input & Import Sanitization**: Profile photo uploads and `.lino.json` project imports strictly allow only base64 `PNG`/`JPEG`/`WebP` image data URLs (blocking SVG scripts and remote tracking URLs), validate hex color tokens, enforce file-size limits, and strip prototype-pollution keys (`__proto__`, `constructor`, `prototype`).
+- **Hardened Static Docker Option**: `Dockerfile`, `docker/nginx.conf`, and `docker-compose.yml` run as a non-root `nginx-unprivileged` container with `read_only: true`, dropped Linux capabilities, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and a strict `Content-Security-Policy`. Always terminate HTTPS/TLS at your reverse proxy or CDN when deploying publicly.
 
 ## Reporting a Vulnerability
 
