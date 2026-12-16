@@ -59,7 +59,6 @@ src/
 - **Scanned PDFs & Images**: When a PDF contains little or no embedded text (`< 40` characters/page), pages are rendered to an offscreen `<canvas>` and processed through `tesseract.js` OCR. PNG/JPG/WebP uploads run directly through `tesseract.js`.
 - **Heuristic Multi-Language Parser** (`src/core/parser/resumeParser.ts`): Recognizes section headings in English, Portuguese, and Spanish, extracts contact metadata, dates, bullet highlights, skill categories, and languages, and presents each detected block for selective merge or replacement.
 
-### 4. Vector Print-to-PDF Export
-- `PreviewDesk` wraps the active theme in `[data-print-sheet]` inside `[data-print-container]`.
-- `src/styles/print.css` hides `[data-no-print]` application chrome, resets preview zoom transforms (`transform: none !important`), preserves exact background colors (`print-color-adjust: exact`), and respects dynamic `@page { size: A4 | letter; margin: 0; }` injected by `App.tsx`.
-- This guarantees selectable vector text, crisp typography, and accurate page margins in exported PDFs without heavy server-side rendering.
+### 4. Direct Client-Side PDF Export & Print Fallback
+- **Direct PDF Download (`src/core/export/pdfExporter.ts`)**: Clicking **Export PDF** clones the active `[data-print-sheet]` into an unscaled offscreen staging container calibrated to exact **A4** (`794×1123 px`) or **US Letter** (`816×1056 px`) dimensions, measures every `[data-print-avoid-break]` block via `computePageBreakAdjustments`, pushes page-crossing entries cleanly onto the next page, renders at `2×` pixel density with `html-to-image`, and slices discrete pages into a downloadable `.pdf` using `jsPDF`.
+- **Browser Print Fallback (`src/styles/print.css`)**: Selecting **File → Print** hides `[data-no-print]` application chrome, resets preview zoom transforms (`transform: none !important`), preserves exact background colors (`print-color-adjust: exact`), and respects dynamic `@page { size: A4 | letter; margin: 0; }` injected by `App.tsx`.
