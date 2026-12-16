@@ -1,5 +1,6 @@
 import React from 'react';
 import { isCustomSectionId, type SectionId } from '../../core/types/resume';
+import manifest from './manifest.json';
 import {
   formatUrlDisplay,
   getDensityMetrics,
@@ -7,8 +8,10 @@ import {
   getPhotoBorderRadius,
   getRenderableBodySections,
   hasRenderablePhoto,
+  isLightColor,
+  resolveThemeColor,
 } from '../shared';
-import type { ThemeRenderProps } from '../types';
+import type { ThemeManifest, ThemeRenderProps } from '../types';
 
 export const RamsMonoLayout: React.FC<ThemeRenderProps> = ({
   resume,
@@ -20,6 +23,13 @@ export const RamsMonoLayout: React.FC<ThemeRenderProps> = ({
   const density = getDensityMetrics(customization.density);
   const scale = getFontScaleFactor(customization.fontScale);
   const accent = customization.accentColor;
+  const headerBg = resolveThemeColor(
+    manifest as ThemeManifest,
+    customization,
+    'headerBg',
+    '#F7F8FA',
+  );
+  const lightHeaderStrip = isLightColor(headerBg);
   const showPhoto = hasRenderablePhoto(resume, customization);
   const bodySections = getRenderableBodySections(resume, visibleSections);
   const { contact, sections } = resume;
@@ -355,14 +365,21 @@ export const RamsMonoLayout: React.FC<ThemeRenderProps> = ({
 
         {/* Contact Metadata Strip */}
         <div
-          className="px-3.5 py-2 bg-[#F7F8FA] flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[#0F1115]"
-          style={{ fontSize: fs(10) }}
+          className="px-3.5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono"
+          style={{
+            fontSize: fs(10),
+            backgroundColor: headerBg,
+            color: lightHeaderStrip ? '#0F1115' : '#FFFFFF',
+          }}
         >
           {contact.email && <span>{contact.email}</span>}
           {contact.phone && <span>{contact.phone}</span>}
           {contact.location && <span>{contact.location}</span>}
           {contact.links.map((lnk) => (
-            <span key={lnk.id} className="text-[#525866]">
+            <span
+              key={lnk.id}
+              style={{ color: lightHeaderStrip ? '#525866' : 'rgba(255, 255, 255, 0.78)' }}
+            >
               {lnk.label ? `${lnk.label}: ` : ''}
               {formatUrlDisplay(lnk.url)}
             </span>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { isCustomSectionId, type SectionId } from '../../core/types/resume';
+import manifest from './manifest.json';
 import {
   formatUrlDisplay,
   getDensityMetrics,
@@ -7,8 +8,9 @@ import {
   getPhotoBorderRadius,
   getRenderableBodySections,
   hasRenderablePhoto,
+  resolveThemeColor,
 } from '../shared';
-import type { ThemeRenderProps } from '../types';
+import type { ThemeManifest, ThemeRenderProps } from '../types';
 
 export const SwissGridLayout: React.FC<ThemeRenderProps> = ({
   resume,
@@ -20,6 +22,12 @@ export const SwissGridLayout: React.FC<ThemeRenderProps> = ({
   const density = getDensityMetrics(customization.density);
   const scale = getFontScaleFactor(customization.fontScale);
   const accent = customization.accentColor;
+  const ruleColor = resolveThemeColor(
+    manifest as ThemeManifest,
+    customization,
+    'ruleColor',
+    '#0F1115',
+  );
   const showPhoto = hasRenderablePhoto(resume, customization);
   const bodySections = getRenderableBodySections(resume, visibleSections);
   const { contact, sections } = resume;
@@ -337,7 +345,8 @@ export const SwissGridLayout: React.FC<ThemeRenderProps> = ({
     >
       {/* Header */}
       <header
-        className="pb-4 mb-5 border-b-2 border-[#0F1115] flex items-start justify-between gap-6"
+        className="pb-4 mb-5 border-b-2 flex items-start justify-between gap-6"
+        style={{ borderBottomColor: ruleColor }}
       >
         <div className="min-w-0 flex-1">
           <h1
