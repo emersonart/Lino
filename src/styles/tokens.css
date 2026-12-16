@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-primary: #0F1115;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #525866;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #D9381E;
+  --color-on-accent: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F1115;
+  --color-surface-desk: #F2F3F5;
+  --color-on-surface-desk: #0F1115;
+  --color-surface-muted: #F7F8FA;
+  --color-on-surface-muted: #0F1115;
+  --color-outline: #D8DBE0;
+  --color-outline-strong: #0F1115;
+  --color-text-primary: #0F1115;
+  --color-text-secondary: #525866;
+
+  /* Fonts */
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-headline: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Type scale */
+  --text-headline-lg: 1.25rem;
+  --text-headline-lg--line-height: 1.625rem;
+  --text-headline-lg--letter-spacing: -0.4px;
+
+  --text-headline-md: 1rem;
+  --text-headline-md--line-height: 1.375rem;
+  --text-headline-md--letter-spacing: -0.25px;
+
+  --text-headline-sm: 0.875rem;
+  --text-headline-sm--line-height: 1.25rem;
+  --text-headline-sm--letter-spacing: -0.15px;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.125rem;
+
+  --text-label-lg: 0.8125rem;
+  --text-label-lg--line-height: 1.125rem;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+
+  --text-mono-md: 0.75rem;
+  --text-mono-md--line-height: 1rem;
+  --text-mono-md--letter-spacing: 0.2px;
+
+  --text-mono-sm: 0.6875rem;
+  --text-mono-sm--line-height: 0.875rem;
+  --text-mono-sm--letter-spacing: 0.4px;
+
+  /* Radii: sharp drafting corners */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 4px;
+
+  /* Sheet shadow */
+  --shadow-sheet: 0 4px 20px rgba(15, 17, 21, 0.08), 0 1px 3px rgba(15, 17, 21, 0.05);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-desk);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Custom slim scrollbars aligned with Swiss Industrial palette */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C4C9D2;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8E95A2;
+  }
+
+  /* Remove default details disclosure triangle */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::marker {
+    display: none;
+    content: "";
+  }
+}
