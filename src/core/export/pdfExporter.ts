@@ -1,15 +1,17 @@
 import { toCanvas } from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import type { PaperSize } from '../types/resume';
+import type { DensityOption, PaperSize } from '../types/resume';
 
 export interface PageBlockMetrics {
   top: number;
   height: number;
+  isHeading?: boolean;
 }
 
 export interface PdfExportOptions {
   fileName: string;
   paperSize: PaperSize;
+  density?: DensityOption;
 }
 
 const PDF_PAPER_SPECS = {
@@ -27,19 +29,33 @@ const PDF_PAPER_SPECS = {
   },
 } as const;
 
-const PAGE_TOP_MARGIN_PX = 28;
-const PAGE_BOTTOM_MARGIN_PX = 28;
 const RENDER_PIXEL_RATIO = 2;
+const HEADING_KEEP_WITH_NEXT_PX = 72;
+
+export function getPdfVerticalMargins(density: DensityOption = 'standard'): {
+  topMargin: number;
+  bottomMargin: number;
+} {
+  switch (density) {
+    case 'compact':
+      return { topMargin: 32, bottomMargin: 32 };
+    case 'comfortable':
+      return { topMargin: 56, bottomMargin: 56 };
+    case 'standard':
+    default:
+      return { topMargin: 44, bottomMargin: 44 };
+  }
+}
 
 /**
- * Calculates extra top margins (in px) for blocks marked with `data-print-avoid-break`
- * so no block straddles a page boundary when sliced into discrete PDF pages.
+ * Calculates extra top margins (in px) for breakable blocks and headings
+ * so no entry straddles a page boundary and no heading is orphaned at the bottom.
  */
 export function computePageBreakAdjustments(
   blocks: PageBlockMetrics[],
   pageHeight: number,
-  topMargin = PAGE_TOP_MARGIN_PX,
-  bottomMargin = PAGE_BOTTOM_MARGIN_PX,
+  topMargin = 44,
+  bottomMargin = 44,
 ): number[] {
   const usablePageHeight = Math.max(1, pageHeight - topMargin - bottomMargin);
   let cumulativeShift = 0;
@@ -50,7 +66,10 @@ export function computePageBreakAdjustments(
     }
 
     const effectiveTop = block.top + cumulativeShift;
-    const effectiveBottom = effectiveTop + block.height;
+    const requiredHeight = block.isHeading
+      ? Math.max(block.height, HEADING_KEEP_WITH_NEXT_PX)
+      : block.height;
+    const effectiveBottom = effectiveTop + requiredHeight;
     const pageIndex = Math.max(0, Math.floor(effectiveTop / pageHeight));
     const pageBottomLimit = (pageIndex + 1) * pageHeight - bottomMargin;
 
@@ -63,6 +82,56 @@ export function computePageBreakAdjustments(
 
     return 0;
   });
+}
+
+function collectBreakableElements(root: HTMLElement): Array<{
+  element: HTMLElement;
+  isHeading: boolean;
+}> {
+  const rawCandidates = Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'section > h2, section > div > h2, [data-print-avoid-break], section > p, section > div > p, section li',
+    ),
+  );
+
+  const selected: Array<{ element: HTMLElement; isHeading: boolean }> = [];
+  const chosenSet = new Set<HTMLElement>();
+
+  for (const el of rawCandidates) {
+    // Skip descendants already protected inside a chosen parent block
+    let parent = el.parentElement;
+    let hasChosenAncestor = false;
+    while (parent && parent !== root) {
+      if (chosenSet.has(parent)) {
+        hasChosenAncestor = true;
+        break;
+      }
+      parent = parent.parentElement;
+    }
+    if (hasChosenAncestor) continue;
+
+    // For two-column rail sections (e.g. Swiss Grid), push the <section> itself when
+    // its heading sits near a page break so the heading doesn't detach from column 2
+    const tag = el.tagName.toLowerCase();
+    const isHeading = tag === 'h2';
+    let target = el;
+    if (isHeading) {
+      const sectionEl = el.closest('section');
+      if (sectionEl && sectionEl.parentElement && !chosenSet.has(sectionEl)) {
+        const display = window.getComputedStyle(sectionEl).display;
+        if (display.includes('grid')) {
+          target = sectionEl;
+        }
+      }
+    }
+
+    if (!chosenSet.has(target)) {
+      chosenSet.add(target);
+      selected.push({ element: target, isHeading });
+    }
+  }
+
+  return selected;
 }
 
 function nextAnimationFrames(count = 2): Promise<void> {
@@ -92,6 +161,7 @@ export async function exportElementToPdf(
   options: PdfExportOptions,
 ): Promise<void> {
   const spec = PDF_PAPER_SPECS[options.paperSize] ?? PDF_PAPER_SPECS.a4;
+  const { topMargin, bottomMargin } = getPdfVerticalMargins(options.density);
 
   if (typeof document !== 'undefined' && 'fonts' in document) {
     await document.fonts.ready;
@@ -123,30 +193,28 @@ export async function exportElementToPdf(
   try {
     await nextAnimationFrames(2);
 
-    // Measure avoid-break blocks and push crossing entries cleanly to the next page
-    const avoidElements = Array.from(
-      clone.querySelectorAll<HTMLElement>('[data-print-avoid-break]'),
-    );
-    if (avoidElements.length > 0) {
+    const candidates = collectBreakableElements(clone);
+    if (candidates.length > 0) {
       const rootTop = clone.getBoundingClientRect().top;
-      const metrics: PageBlockMetrics[] = avoidElements.map((el) => {
-        const rect = el.getBoundingClientRect();
+      const metrics: PageBlockMetrics[] = candidates.map(({ element, isHeading }) => {
+        const rect = element.getBoundingClientRect();
         return {
           top: rect.top - rootTop,
           height: rect.height,
+          isHeading,
         };
       });
 
       const adjustments = computePageBreakAdjustments(
         metrics,
         spec.pageHeightPx,
-        PAGE_TOP_MARGIN_PX,
-        PAGE_BOTTOM_MARGIN_PX,
+        topMargin,
+        bottomMargin,
       );
 
       adjustments.forEach((extra, idx) => {
         if (extra > 0) {
-          const el = avoidElements[idx];
+          const el = candidates[idx].element;
           const currentMarginTop = Number.parseFloat(
             window.getComputedStyle(el).marginTop || '0',
           );
