@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, Plus, ScanText } from 'lucide-react';
+import { PROJECT_META } from '../../core/config/project';
 import { useResumeStore } from '../../core/store/useResumeStore';
 import { isCustomSectionId, type SectionId } from '../../core/types/resume';
 import { getResumeHeading } from '../../i18n/registry';
@@ -18,9 +19,13 @@ import { SummaryEditor } from './sections/SummaryEditor';
 
 interface EditorPanelProps {
   onOpenImport: (initialTab?: 'file' | 'paste') => void;
+  onOpenAbout: () => void;
 }
 
-export const EditorPanel: React.FC<EditorPanelProps> = ({ onOpenImport }) => {
+export const EditorPanel: React.FC<EditorPanelProps> = ({
+  onOpenImport,
+  onOpenAbout,
+}) => {
   const { t } = useTranslation();
   const resume = useResumeStore((s) => s.resume);
   const moveSection = useResumeStore((s) => s.moveSection);
@@ -200,6 +205,38 @@ export const EditorPanel: React.FC<EditorPanelProps> = ({ onOpenImport }) => {
           );
         })}
       </div>
+
+      {/* Project & Author Attribution Footer */}
+      <footer className="px-4 py-3 border-t border-outline bg-surface-muted/50 flex flex-wrap items-center justify-between gap-2 text-body-sm text-text-secondary">
+        <span>
+          {t('ui.about.createdBy')}{' '}
+          <a
+            href={PROJECT_META.authorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-on-surface hover:text-accent transition-colors duration-100"
+          >
+            {PROJECT_META.authorName}
+          </a>
+        </span>
+        <div className="flex items-center gap-3 font-mono text-mono-sm">
+          <a
+            href={PROJECT_META.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-on-surface transition-colors duration-100"
+          >
+            GitHub
+          </a>
+          <button
+            type="button"
+            onClick={onOpenAbout}
+            className="hover:text-on-surface transition-colors duration-100 cursor-pointer"
+          >
+            {t('ui.about.about')}
+          </button>
+        </div>
+      </footer>
     </aside>
   );
 };
