@@ -13,10 +13,13 @@ import {
   RotateCcw,
   ScanText,
   Sparkles,
+  Star,
   Undo2,
   ChevronDown,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { PROJECT_META } from '../core/config/project';
+import { useGitHubStats } from '../core/hooks/useGitHubStats';
 import { useResumeStore } from '../core/store/useResumeStore';
 import { useTranslation } from '../i18n/useTranslation';
 
@@ -46,6 +49,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   isExportingPdf = false,
 }) => {
   const { t, localeMeta } = useTranslation();
+  const { stars } = useGitHubStats();
   const historyPast = useResumeStore((s) => s.historyPast);
   const historyFuture = useResumeStore((s) => s.historyFuture);
   const undo = useResumeStore((s) => s.undo);
@@ -248,6 +252,25 @@ export const TopBar: React.FC<TopBarProps> = ({
               <Redo2 className="w-4 h-4" />
             </button>
           </div>
+
+          <a
+            href={PROJECT_META.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('ui.about.starOnGithub')}
+            aria-label={t('ui.about.starOnGithub')}
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 h-9 lg:h-8 bg-surface text-on-surface border border-outline rounded hover:border-outline-strong hover:bg-surface-muted transition-colors duration-100 group"
+          >
+            <Star className="w-3.5 h-3.5 text-text-secondary group-hover:text-accent transition-colors duration-100" />
+            <span className="hidden xl:inline text-label-lg font-medium">
+              {t('ui.about.starShort')}
+            </span>
+            {stars !== null && (
+              <span className="font-mono text-mono-sm text-text-secondary tabular-nums xl:border-l xl:border-outline xl:pl-1.5">
+                {stars}
+              </span>
+            )}
+          </a>
 
           <button
             type="button"

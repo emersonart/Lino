@@ -4,6 +4,21 @@
   <p><strong>Open-source modular resume builder with file-based extensible themes, local PDF/OCR import, and multi-language support.</strong></p>
 
   <p>
+    <a href="https://github.com/emersonart/Lino/stargazers">
+      <img src="https://img.shields.io/github/stars/emersonart/Lino?style=flat-square&color=D9381E&labelColor=0F1115" alt="GitHub Stars" />
+    </a>
+    <a href="https://github.com/emersonart/Lino/network/members">
+      <img src="https://img.shields.io/github/forks/emersonart/Lino?style=flat-square&color=525866&labelColor=0F1115" alt="GitHub Forks" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/license-MIT-0F1115?style=flat-square" alt="MIT License" />
+    </a>
+    <a href="CONTRIBUTING.md">
+      <img src="https://img.shields.io/badge/PRs-welcome-0F1115?style=flat-square" alt="PRs Welcome" />
+    </a>
+  </p>
+
+  <p>
     <a href="#features">Features</a> ·
     <a href="#built-in-themes">Themes</a> ·
     <a href="#quick-start">Quick Start</a> ·
