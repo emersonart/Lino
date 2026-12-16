@@ -44,14 +44,14 @@ describe('Theme Registry & Rendering', () => {
           visibleSections: baseResume.sectionOrder,
         }),
       );
-      expect(noPhotoRes.container.textContent).toContain('Clara Lindqvist');
+      expect(noPhotoRes.container.textContent).toContain('John Doe');
       expect(noPhotoRes.container.querySelectorAll('img')).toHaveLength(0);
       noPhotoRes.unmount();
 
       // With photo
       const withPhotoResume = {
         ...baseResume,
-        contact: { ...baseResume.contact, photo: { dataUrl: photoDataUrl, alt: 'Clara' } },
+        contact: { ...baseResume.contact, photo: { dataUrl: photoDataUrl, alt: 'John Doe' } },
       };
       const withPhotoRes = render(
         React.createElement(Component, {
