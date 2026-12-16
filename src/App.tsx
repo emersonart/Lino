@@ -12,6 +12,7 @@ import { useResumeStore } from './core/store/useResumeStore';
 export const App: React.FC = () => {
   const uiLocale = useResumeStore((s) => s.uiLocale);
   const paperSize = useResumeStore((s) => s.customization.paperSize);
+  const density = useResumeStore((s) => s.customization.density);
   const fullName = useResumeStore((s) => s.resume.contact.fullName);
   const undo = useResumeStore((s) => s.undo);
   const redo = useResumeStore((s) => s.redo);
@@ -99,6 +100,7 @@ export const App: React.FC = () => {
       await exportElementToPdf(sheetEl, {
         fileName: cleanName ? `${cleanName} — Resume` : 'resume',
         paperSize,
+        density,
       });
     } finally {
       setIsExportingPdf(false);
