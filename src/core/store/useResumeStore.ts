@@ -26,6 +26,12 @@ import {
   getSampleResume,
 } from '../data/sampleResumes';
 import { createId } from '../utils/id';
+import {
+  isSafeHexColor,
+  isSafeImageDataUrl,
+  isSafeObjectKey,
+  sanitizeImportedProject,
+} from '../utils/sanitize';
 
 export interface ParsedBlockToApply {
   sectionId: SectionId;
@@ -127,18 +133,6 @@ function touchResume(doc: ResumeDocument): ResumeDocument {
   };
 }
 
-function isValidProjectFile(input: unknown): input is LinoProjectFile {
-  if (!input || typeof input !== 'object') return false;
-  const candidate = input as Partial<LinoProjectFile>;
-  return (
-    candidate.format === 'lino-resume' &&
-    candidate.version === 1 &&
-    Boolean(candidate.resume) &&
-    typeof candidate.resume === 'object' &&
-    Array.isArray(candidate.resume?.sectionOrder)
-  );
-}
-
 const initialLocale = detectInitialLocale();
 
 export const useResumeStore = create<ResumeStoreState>()(
@@ -172,11 +166,25 @@ export const useResumeStore = create<ResumeStoreState>()(
 
       updateCustomization: (patch) =>
         set((state) => ({
-          customization: { ...state.customization, ...patch },
+          customization: {
+            ...state.customization,
+            ...patch,
+            accentColor:
+              patch.accentColor !== undefined && !isSafeHexColor(patch.accentColor)
+                ? state.customization.accentColor
+                : (patch.accentColor ?? state.customization.accentColor),
+          },
         })),
 
       setThemeColorSlot: (themeId, slotKey, value) =>
         set((state) => {
+          if (
+            !isSafeObjectKey(themeId) ||
+            !isSafeObjectKey(slotKey) ||
+            !isSafeHexColor(value)
+          ) {
+            return state;
+          }
           const prevAll = state.customization.themeColors ?? {};
           const prevTheme = prevAll[themeId] ?? {};
           return {
@@ -186,7 +194,7 @@ export const useResumeStore = create<ResumeStoreState>()(
                 ...prevAll,
                 [themeId]: {
                   ...prevTheme,
-                  [slotKey]: value,
+                  [slotKey]: value.trim(),
                 },
               },
             },
@@ -257,14 +265,12 @@ export const useResumeStore = create<ResumeStoreState>()(
       },
 
       importProjectFile: (data) => {
-        if (!isValidProjectFile(data)) return false;
+        const sanitized = sanitizeImportedProject(data, DEFAULT_CUSTOMIZATION);
+        if (!sanitized) return false;
         set((state) => ({
           ...pushSnapshot(state.resume, state.historyPast),
-          resume: touchResume(structuredClone(data.resume)),
-          customization: {
-            ...DEFAULT_CUSTOMIZATION,
-            ...(data.customization ?? {}),
-          },
+          resume: touchResume(sanitized.resume),
+          customization: sanitized.customization,
         }));
         return true;
       },
@@ -440,13 +446,19 @@ export const useResumeStore = create<ResumeStoreState>()(
         })),
 
       updateContact: (patch) =>
-        set((state) => ({
-          ...pushSnapshot(state.resume, state.historyPast),
-          resume: touchResume({
-            ...state.resume,
-            contact: { ...state.resume.contact, ...patch },
-          }),
-        })),
+        set((state) => {
+          const nextPatch = { ...patch };
+          if (nextPatch.photo && !isSafeImageDataUrl(nextPatch.photo.dataUrl)) {
+            nextPatch.photo = null;
+          }
+          return {
+            ...pushSnapshot(state.resume, state.historyPast),
+            resume: touchResume({
+              ...state.resume,
+              contact: { ...state.resume.contact, ...nextPatch },
+            }),
+          };
+        }),
 
       setSummary: (text) =>
         set((state) => ({
