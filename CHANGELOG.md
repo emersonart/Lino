@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [Unreleased]
+
+## [1.5.1] - 2026-12-16
+
+### Added
+- Added `.env.example` for optional `docker-compose.yml` port configuration (`LINO_PORT=8080`) with `.gitignore` exception `!.env.example`.
+- Documented the Semantic Versioning (`MAJOR.MINOR.PATCH`) and Git Flow release policy in `CONTRIBUTING.md`, `docs/pt-BR/CONTRIBUTING.md`, and `docs/es/CONTRIBUTING.md`.
+
+### Changed
+- Synchronized `package.json` and `package-lock.json` versions with Git release tags (`1.5.1`) and added an `[Unreleased]` section to `CHANGELOG.md`.
+
 ## [1.5.0] - 2026-12-16
 
 ### Security & Deployment
