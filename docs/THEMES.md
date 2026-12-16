@@ -1,3 +1,5 @@
+**English** · [Português (BR)](pt-BR/THEMES.md) · [Español](es/THEMES.md)
+
 # Creating Themes for Lino
 
 Lino uses a **file-based, auto-discovered theme architecture**. Any valid theme folder placed inside `src/themes/` is automatically discovered, registered in the Theme Drawer, and tested — without editing any central registry or switch statement.
