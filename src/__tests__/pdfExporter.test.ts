@@ -1,24 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { computePageBreakAdjustments } from '../core/export/pdfExporter';
+import {
+  computePageBreakAdjustments,
+  getPdfVerticalMargins,
+} from '../core/export/pdfExporter';
 
 describe('PDF Pagination Page-Break Calculations', () => {
+  it('returns density-scaled vertical margins', () => {
+    const compact = getPdfVerticalMargins('compact');
+    const standard = getPdfVerticalMargins('standard');
+    const comfortable = getPdfVerticalMargins('comfortable');
+
+    expect(compact.topMargin).toBeLessThan(standard.topMargin);
+    expect(standard.topMargin).toBeLessThan(comfortable.topMargin);
+    expect(comfortable).toEqual({ topMargin: 56, bottomMargin: 56 });
+  });
+
   it('returns zero adjustments when all blocks fit on page 1', () => {
     const blocks = [
       { top: 100, height: 180 },
       { top: 300, height: 220 },
       { top: 540, height: 200 },
     ];
-    expect(computePageBreakAdjustments(blocks, 1123, 28, 28)).toEqual([0, 0, 0]);
+    expect(computePageBreakAdjustments(blocks, 1123, 44, 44)).toEqual([0, 0, 0]);
   });
 
-  it('pushes a block crossing the page 1 bottom margin cleanly onto page 2', () => {
+  it('pushes a block crossing the comfortable page 1 bottom margin cleanly onto page 2', () => {
     const pageHeight = 1123;
-    const topMargin = 28;
-    const bottomMargin = 28;
+    const { topMargin, bottomMargin } = getPdfVerticalMargins('comfortable');
     const blocks = [
       { top: 100, height: 300 },
-      { top: 960, height: 200 }, // ends at 1160 > 1095 (pageHeight - 28)
-      { top: 1180, height: 150 }, // naturally on page 2 after shift
+      { top: 960, height: 150 }, // ends at 1110 > 1067 (1123 - 56)
+      { top: 1130, height: 150 },
     ];
 
     const adjustments = computePageBreakAdjustments(
@@ -29,14 +41,22 @@ describe('PDF Pagination Page-Break Calculations', () => {
     );
 
     expect(adjustments[0]).toBe(0);
-    // Should push block 1 from 960 to 1123 + 28 = 1151 => extra margin = 191
-    expect(adjustments[1]).toBe(191);
-    // Block 2 shifted to 1180 + 191 = 1371, ends at 1521 (well within page 2)
+    // Should push block 1 from 960 to 1123 + 56 = 1179 => extra margin = 219
+    expect(adjustments[1]).toBe(219);
     expect(adjustments[2]).toBe(0);
+  });
+
+  it('prevents orphaned section headings near the bottom of a page', () => {
+    const blocks = [
+      { top: 100, height: 200 },
+      { top: 1030, height: 20, isHeading: true },
+    ];
+    const adjustments = computePageBreakAdjustments(blocks, 1123, 56, 56);
+    expect(adjustments[1]).toBeGreaterThan(0);
   });
 
   it('does not infinitely push a block taller than a single usable page', () => {
     const blocks = [{ top: 200, height: 1200 }];
-    expect(computePageBreakAdjustments(blocks, 1123, 28, 28)).toEqual([0]);
+    expect(computePageBreakAdjustments(blocks, 1123, 56, 56)).toEqual([0]);
   });
 });
