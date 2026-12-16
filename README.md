@@ -25,6 +25,12 @@
     <a href="docs/THEMES.md">Create a Theme</a> ·
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
+
+  <p>
+    <strong>English</strong> ·
+    <a href="README.pt-BR.md">Português (BR)</a> ·
+    <a href="README.es.md">Español</a>
+  </p>
 </div>
 
 ---
@@ -113,10 +119,11 @@ npm run dev
 
 ## Documentation
 
-- **[Theme Authoring Guide](docs/THEMES.md)** — Folder structure, `manifest.json` schema, layout props, photo handling, and print rules.
-- **[Architecture Overview](docs/ARCHITECTURE.md)** — Data model, auto-discovery, PDF/OCR pipeline, and vector print strategy.
-- **[Multi-Language Guide](docs/I18N.md)** — Adding new interface and resume translations.
-- **[Contributing & Git Flow](CONTRIBUTING.md)** — Branching model, atomic commit conventions, and PR checklist.
+- **[Theme Authoring Guide](docs/THEMES.md)** ([PT-BR](docs/pt-BR/THEMES.md) · [ES](docs/es/THEMES.md)) — Folder structure, `manifest.json` schema, `colorSlots`, layout props, photo handling, and print rules.
+- **[Architecture Overview](docs/ARCHITECTURE.md)** ([PT-BR](docs/pt-BR/ARCHITECTURE.md) · [ES](docs/es/ARCHITECTURE.md)) — Data model, auto-discovery, PDF/OCR pipeline, and direct PDF export engine.
+- **[Multi-Language Guide](docs/I18N.md)** ([PT-BR](docs/pt-BR/I18N.md) · [ES](docs/es/I18N.md)) — Adding new interface and resume translations.
+- **[Contributing, PR Guide & Code Rules](CONTRIBUTING.md)** ([PT-BR](docs/pt-BR/CONTRIBUTING.md) · [ES](docs/es/CONTRIBUTING.md)) — Git Flow model, PR checklist, and code quality standards.
+- **[Changelog](CHANGELOG.md)** · **[Code of Conduct](CODE_OF_CONDUCT.md)** · **[Security Policy](SECURITY.md)**
 
 ---
 

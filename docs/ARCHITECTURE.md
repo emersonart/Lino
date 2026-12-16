@@ -1,3 +1,5 @@
+**English** · [Português (BR)](pt-BR/ARCHITECTURE.md) · [Español](es/ARCHITECTURE.md)
+
 # Lino Architecture
 
 Lino is a client-first, offline-capable modular resume builder built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Zustand**. All document editing, parsing, OCR, and PDF export run locally in the browser with zero backend dependencies.
