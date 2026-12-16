@@ -1,0 +1,20 @@
+{
+  "id": "rams-mono",
+  "name": "Rams Mono",
+  "description": "Technical specification sheet layout with bordered header cells and monospace metadata.",
+  "author": "Lino Core",
+  "version": "1.0.0",
+  "tags": ["technical", "monospace", "industrial", "grid"],
+  "layoutType": "technical-grid",
+  "supportsPhoto": true,
+  "defaultPhotoShape": "square",
+  "defaultAccent": "#D9381E",
+  "defaultDensity": "compact",
+  "defaultShowSectionNumbers": true,
+  "accentPresets": [
+    { "label": "Signal Orange-Red", "value": "#D9381E" },
+    { "label": "Braun Ink", "value": "#0F1115" },
+    { "label": "Cadet Blue", "value": "#0369A1" },
+    { "label": "Olive Tech", "value": "#4D7C0F" }
+  ]
+}
