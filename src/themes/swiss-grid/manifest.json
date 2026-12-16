@@ -1,0 +1,20 @@
+{
+  "id": "swiss-grid",
+  "name": "Swiss Grid",
+  "description": "Asymmetric typographic rail with crisp structural rules and numbered section indices.",
+  "author": "Lino Core",
+  "version": "1.0.0",
+  "tags": ["swiss", "grid", "two-column-rail", "modern"],
+  "layoutType": "two-column-rail",
+  "supportsPhoto": true,
+  "defaultPhotoShape": "square",
+  "defaultAccent": "#D9381E",
+  "defaultDensity": "standard",
+  "defaultShowSectionNumbers": true,
+  "accentPresets": [
+    { "label": "Proofreader Red", "value": "#D9381E" },
+    { "label": "Linotype Ink", "value": "#0F1115" },
+    { "label": "Cobalt Blue", "value": "#1D4ED8" },
+    { "label": "Forest Slate", "value": "#155E4B" }
+  ]
+}
