@@ -124,6 +124,7 @@
       "scaleLg": "Large",
       "accentColor": "Accent color",
       "customColor": "Custom",
+      "resetColors": "Reset colors",
       "sectionNumbers": "Section numbers",
       "show": "Show",
       "hide": "Hide",

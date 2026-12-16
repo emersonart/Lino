@@ -1,8 +1,9 @@
 import React from 'react';
-import { Check, X } from 'lucide-react';
+import { Check, RotateCcw, X } from 'lucide-react';
 import { useResumeStore } from '../../core/store/useResumeStore';
 import { useTranslation } from '../../i18n/useTranslation';
 import { getThemeById, themes } from '../../themes/registry';
+import { isLightColor, resolveThemeColor } from '../../themes/shared';
 import type { ThemeLayoutType, ThemeManifest } from '../../themes/types';
 
 interface ThemeDrawerProps {
@@ -11,18 +12,35 @@ interface ThemeDrawerProps {
   onClose?: () => void;
 }
 
-const ThemeThumbnail: React.FC<{ layoutType: ThemeLayoutType; accent: string }> = ({
-  layoutType,
-  accent,
-}) => {
+const ThemeThumbnail: React.FC<{
+  layoutType: ThemeLayoutType;
+  accent: string;
+  sidebarBg?: string;
+}> = ({ layoutType, accent, sidebarBg = '#161920' }) => {
   if (layoutType === 'sidebar') {
+    const light = isLightColor(sidebarBg);
     return (
       <div className="w-14 h-18 border border-outline bg-white grid grid-cols-[34%_66%] overflow-hidden shrink-0">
-        <div className="bg-[#161920] p-1 flex flex-col gap-1">
-          <div className="w-3 h-3 bg-white/80 rounded-xs mx-auto" />
+        <div
+          className="p-1 flex flex-col gap-1"
+          style={{
+            backgroundColor: sidebarBg,
+            borderRight: light ? '1px solid #D8DBE0' : undefined,
+          }}
+        >
+          <div
+            className="w-3 h-3 rounded-xs mx-auto"
+            style={{ backgroundColor: light ? 'rgba(15,17,21,0.7)' : 'rgba(255,255,255,0.8)' }}
+          />
           <div className="h-0.5 w-full" style={{ backgroundColor: accent }} />
-          <div className="h-0.5 w-3/4 bg-white/40" />
-          <div className="h-0.5 w-full bg-white/40" />
+          <div
+            className="h-0.5 w-3/4"
+            style={{ backgroundColor: light ? 'rgba(15,17,21,0.35)' : 'rgba(255,255,255,0.4)' }}
+          />
+          <div
+            className="h-0.5 w-full"
+            style={{ backgroundColor: light ? 'rgba(15,17,21,0.35)' : 'rgba(255,255,255,0.4)' }}
+          />
         </div>
         <div className="p-1.5 flex flex-col gap-1">
           <div className="h-1.5 w-3/4 bg-primary" />
@@ -102,11 +120,16 @@ export const ThemeDrawer: React.FC<ThemeDrawerProps> = ({
   isOpen = false,
   onClose,
 }) => {
-  const { t } = useTranslation();
+  const { t, uiLocale } = useTranslation();
   const customization = useResumeStore((s) => s.customization);
   const updateCustomization = useResumeStore((s) => s.updateCustomization);
+  const setThemeColorSlot = useResumeStore((s) => s.setThemeColorSlot);
+  const resetThemeColorSlots = useResumeStore((s) => s.resetThemeColorSlots);
 
   const activeTheme = getThemeById(customization.themeId);
+  const activeColorSlots = activeTheme.manifest.colorSlots ?? [];
+  const hasSlotOverrides =
+    Object.keys(customization.themeColors?.[activeTheme.manifest.id] ?? {}).length > 0;
 
   const handleSelectTheme = (manifest: ThemeManifest) => {
     updateCustomization({
@@ -177,6 +200,16 @@ export const ThemeDrawer: React.FC<ThemeDrawerProps> = ({
                       isActive
                         ? customization.accentColor
                         : theme.manifest.defaultAccent
+                    }
+                    sidebarBg={
+                      theme.manifest.layoutType === 'sidebar'
+                        ? resolveThemeColor(
+                            theme.manifest,
+                            customization,
+                            'sidebarBg',
+                            '#161920',
+                          )
+                        : undefined
                     }
                   />
                   <div className="flex-1 min-w-0">
@@ -344,6 +377,85 @@ export const ThemeDrawer: React.FC<ThemeDrawerProps> = ({
               </label>
             </div>
           </div>
+
+          {/* Theme-declared Additional Color Slots */}
+          {activeColorSlots.map((slot) => {
+            const currentValue = resolveThemeColor(
+              activeTheme.manifest,
+              customization,
+              slot.key,
+              slot.defaultValue,
+            );
+            const slotLabel = slot.labels?.[uiLocale] ?? slot.label;
+
+            return (
+              <div key={slot.key} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label text-label-sm font-medium text-text-secondary">
+                    {slotLabel}
+                  </span>
+                  {hasSlotOverrides && (
+                    <button
+                      type="button"
+                      onClick={() => resetThemeColorSlots(activeTheme.manifest.id)}
+                      className="inline-flex items-center gap-1 text-label-sm text-text-secondary hover:text-on-surface cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>{t('ui.themes.resetColors')}</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {(slot.presets ?? []).map((preset) => {
+                    const selected =
+                      currentValue.toLowerCase() === preset.value.toLowerCase();
+                    return (
+                      <button
+                        key={preset.value}
+                        type="button"
+                        title={preset.label}
+                        onClick={() =>
+                          setThemeColorSlot(
+                            activeTheme.manifest.id,
+                            slot.key,
+                            preset.value,
+                          )
+                        }
+                        className={`h-9 px-2.5 border rounded inline-flex items-center gap-2 text-label-sm cursor-pointer ${
+                          selected
+                            ? 'border-outline-strong bg-surface-muted font-medium'
+                            : 'border-outline bg-surface hover:border-outline-strong'
+                        }`}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 border border-black/15 rounded-xs shrink-0"
+                          style={{ backgroundColor: preset.value }}
+                        />
+                        <span className="text-on-surface">{preset.label}</span>
+                      </button>
+                    );
+                  })}
+
+                  <label className="h-9 px-2.5 border border-outline rounded bg-surface hover:border-outline-strong inline-flex items-center gap-2 text-label-sm cursor-pointer">
+                    <input
+                      type="color"
+                      value={currentValue}
+                      onChange={(e) =>
+                        setThemeColorSlot(
+                          activeTheme.manifest.id,
+                          slot.key,
+                          e.target.value,
+                        )
+                      }
+                      className="w-4 h-4 p-0 border-0 bg-transparent cursor-pointer"
+                    />
+                    <span>{t('ui.themes.customColor')}</span>
+                  </label>
+                </div>
+              </div>
+            );
+          })}
 
           {/* Section Numbers */}
           <div className="space-y-1.5">
