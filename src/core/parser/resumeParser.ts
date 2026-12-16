@@ -105,6 +105,7 @@ const HEADING_PATTERNS: Array<{ key: BodySectionKey; patterns: RegExp[] }> = [
 ];
 
 const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+const EMAIL_RE_G = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 const PHONE_RE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{4,5}[\s.-]?\d{4}/;
 const URL_RE = /(?:https?:\/\/)?(?:www\.)?(?:github\.com|linkedin\.com|gitlab\.com|dribbble\.com|behance\.net|[a-zA-Z0-9-]+\.[a-zA-Z]{2,})(?:\/[^\s,;|)]*)?/gi;
 const DATE_RANGE_RE =
@@ -155,7 +156,8 @@ function parseContactFromHeader(headerLines: string[]): Partial<ContactInfo> | n
 
   const links: ResumeLink[] = [];
   const seenUrls = new Set<string>();
-  const urlMatches = joined.match(URL_RE) ?? [];
+  const joinedWithoutEmails = joined.replace(EMAIL_RE_G, ' ');
+  const urlMatches = joinedWithoutEmails.match(URL_RE) ?? [];
   for (const rawUrl of urlMatches) {
     if (rawUrl.includes('@')) continue;
     const clean = rawUrl.replace(/[.,;)]+$/, '');
@@ -276,7 +278,7 @@ function parseExperienceLines(lines: string[]): ExperienceItem[] {
       } else {
         pushCurrent();
         const parts = textWithoutDate
-          .split(/\s+(?:@|at|em|en|—|–|-|·)\s+/i)
+          .split(/\s+(?:@|—|–|-|·)\s+/)
           .map((p) => p.trim())
           .filter(Boolean);
 
@@ -297,7 +299,7 @@ function parseExperienceLines(lines: string[]): ExperienceItem[] {
     // Line without bullet or date: either a header line or org line or continuation
     if (!current) {
       const parts = line
-        .split(/\s+(?:@|at|em|en|—|–|\|)\s+/i)
+        .split(/\s+(?:@|—|–|\|)\s+/)
         .map((p) => p.trim())
         .filter(Boolean);
       current = {
@@ -359,7 +361,7 @@ function parseEducationLines(lines: string[]): EducationItem[] {
       } else {
         pushCurrent();
         const parts = rest
-          .split(/\s+(?:—|–|-|·|at|em|en)\s+/i)
+          .split(/\s+(?:—|–|-|·)\s+/)
           .map((p) => p.trim())
           .filter(Boolean);
         current = {
@@ -522,9 +524,7 @@ function parseLanguagesLines(lines: string[]): LanguageItem[] {
     const cleaned = stripBullet(rawLine.trim());
     if (!cleaned) continue;
 
-    const segments = cleaned.includes(',') && !cleaned.includes('(')
-      ? cleaned.split(',')
-      : [cleaned];
+    const segments = cleaned.split(/,(?![^()]*\))|[|·;]/);
 
     for (const seg of segments) {
       const part = seg.trim();
