@@ -59,4 +59,16 @@ describe('PDF Pagination Page-Break Calculations', () => {
     const blocks = [{ top: 200, height: 1200 }];
     expect(computePageBreakAdjustments(blocks, 1123, 56, 56)).toEqual([0]);
   });
+
+  it('pushes a grid section heading anchor to page 2 without double-pushing its first child', () => {
+    const blocks = [
+      { top: 100, height: 400 },
+      { top: 1010, height: 96, isHeading: true }, // ends at 1106 > 1079 (1123 - 44) -> pushes by 157 to 1167
+      { top: 1010, height: 80 }, // child starts at 1010 + 157 = 1167, ends at 1247 (fits on page 2)
+    ];
+    const adjustments = computePageBreakAdjustments(blocks, 1123, 44, 44);
+    expect(adjustments[0]).toBe(0);
+    expect(adjustments[1]).toBe(157);
+    expect(adjustments[2]).toBe(0);
+  });
 });

@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-16
+
+### Fixed
+- Added `https://fonts.googleapis.com` and `https://fonts.gstatic.com` to Docker Nginx CSP `connect-src` so `html-to-image` embeds Google Fonts during PDF export instead of falling back to mismatched system fonts (fixing overlapping text in exported PDFs).
+- Fixed PDF pagination for two-column CSS grid sections (such as Swiss Grid) so promoted section headings keep-with-next cleanly without disabling page-break protection for individual entries inside the section.
+
 ## [1.5.3] - 2026-12-16
 
 ### Fixed

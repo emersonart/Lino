@@ -30,7 +30,7 @@ const PDF_PAPER_SPECS = {
 } as const;
 
 const RENDER_PIXEL_RATIO = 2;
-const HEADING_KEEP_WITH_NEXT_PX = 72;
+const HEADING_KEEP_WITH_NEXT_PX = 96;
 
 export function getPdfVerticalMargins(density: DensityOption = 'standard'): {
   topMargin: number;
@@ -96,6 +96,7 @@ function collectBreakableElements(root: HTMLElement): Array<{
 
   const selected: Array<{ element: HTMLElement; isHeading: boolean }> = [];
   const chosenSet = new Set<HTMLElement>();
+  const headingTargets = new Set<HTMLElement>();
 
   for (const el of rawCandidates) {
     // Skip descendants already protected inside a chosen parent block
@@ -111,23 +112,29 @@ function collectBreakableElements(root: HTMLElement): Array<{
     if (hasChosenAncestor) continue;
 
     // For two-column rail sections (e.g. Swiss Grid), push the <section> itself when
-    // its heading sits near a page break so the heading doesn't detach from column 2
+    // its heading sits near a page break so the heading doesn't detach from column 2,
+    // without blocking descendant entries from also receiving page-break protection.
     const tag = el.tagName.toLowerCase();
     const isHeading = tag === 'h2';
     let target = el;
     if (isHeading) {
       const sectionEl = el.closest('section');
-      if (sectionEl && sectionEl.parentElement && !chosenSet.has(sectionEl)) {
+      if (sectionEl && sectionEl.parentElement) {
         const display = window.getComputedStyle(sectionEl).display;
         if (display.includes('grid')) {
           target = sectionEl;
         }
       }
+      if (!headingTargets.has(target)) {
+        headingTargets.add(target);
+        selected.push({ element: target, isHeading: true });
+      }
+      continue;
     }
 
     if (!chosenSet.has(target)) {
       chosenSet.add(target);
-      selected.push({ element: target, isHeading });
+      selected.push({ element: target, isHeading: false });
     }
   }
 
@@ -200,7 +207,7 @@ export async function exportElementToPdf(
         const rect = element.getBoundingClientRect();
         return {
           top: rect.top - rootTop,
-          height: rect.height,
+          height: isHeading ? Math.min(rect.height, HEADING_KEEP_WITH_NEXT_PX) : rect.height,
           isHeading,
         };
       });
