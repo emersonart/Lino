@@ -1,0 +1,20 @@
+{
+  "id": "editorial-classic",
+  "name": "Editorial Classic",
+  "description": "Refined single-column serif typography tailored for executive, legal, and academic CVs.",
+  "author": "Lino Core",
+  "version": "1.0.0",
+  "tags": ["editorial", "serif", "single-column", "academic"],
+  "layoutType": "single-column",
+  "supportsPhoto": true,
+  "defaultPhotoShape": "rounded",
+  "defaultAccent": "#1E3A5F",
+  "defaultDensity": "comfortable",
+  "defaultShowSectionNumbers": false,
+  "accentPresets": [
+    { "label": "Oxford Navy", "value": "#1E3A5F" },
+    { "label": "Deep Ink", "value": "#0F1115" },
+    { "label": "Burgundy", "value": "#7C2D12" },
+    { "label": "Proofreader Red", "value": "#D9381E" }
+  ]
+}
