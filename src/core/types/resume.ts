@@ -153,6 +153,7 @@ export interface ThemeCustomization {
   showSectionNumbers: boolean;
   showPhoto: boolean;
   photoShape: PhotoShapeOption;
+  themeColors?: Record<string, Record<string, string>>;
 }
 
 export interface LinoProjectFile {

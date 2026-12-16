@@ -1,5 +1,6 @@
 import React from 'react';
 import { isCustomSectionId, type SectionId } from '../../core/types/resume';
+import manifest from './manifest.json';
 import {
   formatUrlDisplay,
   getDensityMetrics,
@@ -7,8 +8,10 @@ import {
   getPhotoBorderRadius,
   getRenderableBodySections,
   hasRenderablePhoto,
+  isLightColor,
+  resolveThemeColor,
 } from '../shared';
-import type { ThemeRenderProps } from '../types';
+import type { ThemeManifest, ThemeRenderProps } from '../types';
 
 const SIDEBAR_SECTION_IDS = new Set<SectionId>(['skills', 'languages', 'courses']);
 
@@ -22,6 +25,18 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
   const density = getDensityMetrics(customization.density);
   const scale = getFontScaleFactor(customization.fontScale);
   const accent = customization.accentColor;
+  const sidebarBg = resolveThemeColor(
+    manifest as ThemeManifest,
+    customization,
+    'sidebarBg',
+    '#161920',
+  );
+  const lightSidebar = isLightColor(sidebarBg);
+  const sideText = lightSidebar ? '#0F1115' : '#FFFFFF';
+  const sideTextMuted = lightSidebar ? '#525866' : 'rgba(255, 255, 255, 0.72)';
+  const sideBorder = lightSidebar ? '#D8DBE0' : 'rgba(255, 255, 255, 0.16)';
+  const sideChipBg = lightSidebar ? '#FFFFFF' : 'rgba(255, 255, 255, 0.1)';
+  const sideChipText = lightSidebar ? '#0F1115' : 'rgba(255, 255, 255, 0.92)';
   const showPhoto = hasRenderablePhoto(resume, customization);
   const bodySections = getRenderableBodySections(resume, visibleSections);
 
@@ -45,8 +60,8 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
               <div key={grp.id} data-print-avoid-break>
                 {grp.category && (
                   <div
-                    className="font-semibold text-white/95 mb-1"
-                    style={{ fontSize: fs(11) }}
+                    className="font-semibold mb-1"
+                    style={{ fontSize: fs(11), color: sideText }}
                   >
                     {grp.category}
                   </div>
@@ -55,8 +70,13 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
                   {grp.items.map((skill, idx) => (
                     <span
                       key={idx}
-                      className="inline-block px-1.5 py-0.5 bg-white/10 text-white/90 rounded-xs"
-                      style={{ fontSize: fs(10.2) }}
+                      className="inline-block px-1.5 py-0.5 rounded-xs"
+                      style={{
+                        fontSize: fs(10.2),
+                        backgroundColor: sideChipBg,
+                        color: sideChipText,
+                        border: lightSidebar ? `1px solid ${sideBorder}` : undefined,
+                      }}
                     >
                       {skill}
                     </span>
@@ -76,13 +96,13 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
                 data-print-avoid-break
                 className="flex items-baseline justify-between gap-2"
               >
-                <span className="font-medium text-white" style={{ fontSize: fs(11.2) }}>
+                <span className="font-medium" style={{ fontSize: fs(11.2), color: sideText }}>
                   {lang.name}
                 </span>
                 {lang.proficiency && (
                   <span
-                    className="font-mono text-white/70 text-right"
-                    style={{ fontSize: fs(10) }}
+                    className="font-mono text-right"
+                    style={{ fontSize: fs(10), color: sideTextMuted }}
                   >
                     {lang.proficiency}
                   </span>
@@ -97,10 +117,10 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
           <div className="space-y-2">
             {sections.courses.map((course) => (
               <div key={course.id} data-print-avoid-break>
-                <div className="font-medium text-white/95" style={{ fontSize: fs(11) }}>
+                <div className="font-medium" style={{ fontSize: fs(11), color: sideText }}>
                   {course.title}
                 </div>
-                <div className="text-white/65" style={{ fontSize: fs(10) }}>
+                <div style={{ fontSize: fs(10), color: sideTextMuted }}>
                   {[course.issuer, course.date].filter(Boolean).join(' · ')}
                 </div>
               </div>
@@ -311,18 +331,27 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
 
   return (
     <div className="bg-white text-[#0F1115] font-sans w-full min-h-full grid grid-cols-[31%_69%]">
-      {/* Dark Left Sidebar */}
+      {/* Sidebar */}
       <aside
-        className="bg-[#161920] text-white flex flex-col"
-        style={{ padding: padMap.side, gap: padMap.gap }}
+        className="flex flex-col"
+        style={{
+          padding: padMap.side,
+          gap: padMap.gap,
+          backgroundColor: sidebarBg,
+          color: sideText,
+          borderRight: lightSidebar ? `1px solid ${sideBorder}` : undefined,
+        }}
       >
         {showPhoto && contact.photo && (
           <div className="flex justify-start">
             <img
               src={contact.photo.dataUrl}
               alt={contact.photo.alt || contact.fullName || 'Profile'}
-              className="w-24 h-24 object-cover border-2 border-white/20"
-              style={{ borderRadius: getPhotoBorderRadius(customization.photoShape) }}
+              className="w-24 h-24 object-cover border-2"
+              style={{
+                borderRadius: getPhotoBorderRadius(customization.photoShape),
+                borderColor: sideBorder,
+              }}
             />
           </div>
         )}
@@ -330,17 +359,21 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
         {/* Contact Details */}
         <div className="space-y-2">
           <h2
-            className="font-mono uppercase tracking-wider pb-1 border-b border-white/15"
-            style={{ color: accent, fontSize: fs(10) }}
+            className="font-mono uppercase tracking-wider pb-1 border-b"
+            style={{ color: accent, fontSize: fs(10), borderColor: sideBorder }}
           >
             {getHeading('contact')}
           </h2>
-          <div className="space-y-1.5 text-white/90 break-words" style={{ fontSize: fs(10.8) }}>
+          <div className="space-y-1.5 break-words" style={{ fontSize: fs(10.8), color: sideText }}>
             {contact.email && <div>{contact.email}</div>}
             {contact.phone && <div>{contact.phone}</div>}
-            {contact.location && <div className="text-white/75">{contact.location}</div>}
+            {contact.location && <div style={{ color: sideTextMuted }}>{contact.location}</div>}
             {contact.links.map((lnk) => (
-              <div key={lnk.id} className="font-mono text-white/80" style={{ fontSize: fs(10) }}>
+              <div
+                key={lnk.id}
+                className="font-mono"
+                style={{ fontSize: fs(10), color: sideTextMuted }}
+              >
                 {lnk.label ? `${lnk.label}: ` : ''}
                 {formatUrlDisplay(lnk.url)}
               </div>
@@ -352,11 +385,11 @@ export const AtlasSidebarLayout: React.FC<ThemeRenderProps> = ({
         {sidebarSections.map((sectionId, idx) => (
           <section key={sectionId} className="space-y-2">
             <h2
-              className="font-mono uppercase tracking-wider pb-1 border-b border-white/15 flex items-center gap-1.5"
-              style={{ color: accent, fontSize: fs(10) }}
+              className="font-mono uppercase tracking-wider pb-1 border-b flex items-center gap-1.5"
+              style={{ color: accent, fontSize: fs(10), borderColor: sideBorder }}
             >
               {customization.showSectionNumbers && (
-                <span className="text-white/60">S{idx + 1}</span>
+                <span style={{ color: sideTextMuted }}>S{idx + 1}</span>
               )}
               <span>{getHeading(sectionId)}</span>
             </h2>

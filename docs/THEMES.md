@@ -60,6 +60,32 @@ That's it. Run `npm run dev` and your theme appears automatically in the **Theme
 | `defaultDensity` | `'compact' \| 'standard' \| 'comfortable'` | Default spacing density. |
 | `defaultShowSectionNumbers` | `boolean` | Whether numbered indices (`01`, `02`) appear by default. |
 | `accentPresets` | `Array<{ label: string; value: string }>` | Curated color swatches shown in the Theme Customizer. |
+| `colorSlots` *(optional)* | `ThemeColorSlot[]` | Extra customizable color controls automatically rendered in the Theme Customizer (e.g. sidebar background, header strip, structural rules). |
+
+### Optional `colorSlots` Schema
+
+Themes that support multiple customizable colors (such as a sidebar background or header tint) can declare `colorSlots` in `manifest.json`:
+
+```json
+"colorSlots": [
+  {
+    "key": "sidebarBg",
+    "label": "Sidebar background",
+    "labels": {
+      "en": "Sidebar background",
+      "pt-BR": "Fundo da barra lateral",
+      "es": "Fondo de barra lateral"
+    },
+    "defaultValue": "#161920",
+    "presets": [
+      { "label": "Linotype Dark", "value": "#161920" },
+      { "label": "Light Mist", "value": "#F2F4F7" }
+    ]
+  }
+]
+```
+
+Inside `ThemeLayout.tsx`, read the user's selected color with `resolveThemeColor(manifest, customization, 'sidebarBg', '#161920')` and adapt foreground text contrast using `isLightColor(color)` from `../shared`.
 
 ---
 
@@ -112,6 +138,7 @@ Every contributed theme **must** follow these rules so user customizations alway
 
 5. **Apply user customization tokens**  
    - `customization.accentColor`: Apply via inline `style` (`color`, `borderColor`, `backgroundColor`) rather than hardcoded Tailwind colors.
+   - `customization.themeColors`: Use `resolveThemeColor(manifest, customization, slotKey, defaultValue)` and `isLightColor(...)` for any declared `colorSlots`.
    - `customization.density`: Use `getDensityMetrics(customization.density)` from `../shared`.
    - `customization.fontScale`: Multiply base pixel sizes using `getFontScaleFactor(customization.fontScale)`.
    - `customization.showSectionNumbers`: Toggle section index numbers (`01`, `02`, ...).

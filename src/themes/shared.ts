@@ -7,6 +7,7 @@ import {
   type SectionId,
   type ThemeCustomization,
 } from '../core/types/resume';
+import type { ThemeManifest } from './types';
 
 export const PAPER_DIMENSIONS = {
   a4: { widthMm: 210, heightMm: 297, widthPx: 794, minHeightPx: 1123 },
@@ -134,4 +135,39 @@ export function getRenderableBodySections(
   return visibleSections.filter(
     (id) => id !== 'contact' && hasSectionContent(resume, id),
   );
+}
+
+export function resolveThemeColor(
+  manifest: Pick<ThemeManifest, 'id' | 'colorSlots'>,
+  customization: ThemeCustomization,
+  slotKey: string,
+  fallback: string,
+): string {
+  const override = customization.themeColors?.[manifest.id]?.[slotKey];
+  if (override) return override;
+  const slot = manifest.colorSlots?.find((s) => s.key === slotKey);
+  return slot?.defaultValue ?? fallback;
+}
+
+export function isLightColor(hex: string): boolean {
+  const cleaned = hex.replace('#', '').trim();
+  const full =
+    cleaned.length === 3
+      ? cleaned
+          .split('')
+          .map((ch) => ch + ch)
+          .join('')
+      : cleaned;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return false;
+
+  const r = Number.parseInt(full.slice(0, 2), 16) / 255;
+  const g = Number.parseInt(full.slice(2, 4), 16) / 255;
+  const b = Number.parseInt(full.slice(4, 6), 16) / 255;
+
+  const toLinear = (c: number) =>
+    c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+
+  const luminance =
+    0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  return luminance > 0.45;
 }

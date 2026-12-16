@@ -16,5 +16,23 @@
     { "label": "Linotype Ink", "value": "#0F1115" },
     { "label": "Cobalt Blue", "value": "#1D4ED8" },
     { "label": "Forest Slate", "value": "#155E4B" }
+  ],
+  "colorSlots": [
+    {
+      "key": "ruleColor",
+      "label": "Header & divider rules",
+      "labels": {
+        "en": "Header & divider rules",
+        "pt-BR": "Linhas estruturais",
+        "es": "Líneas estructurales"
+      },
+      "defaultValue": "#0F1115",
+      "presets": [
+        { "label": "Linotype Ink", "value": "#0F1115" },
+        { "label": "Slate Gray", "value": "#525866" },
+        { "label": "Deep Navy", "value": "#1E3A5F" },
+        { "label": "Proofreader Red", "value": "#D9381E" }
+      ]
+    }
   ]
 }

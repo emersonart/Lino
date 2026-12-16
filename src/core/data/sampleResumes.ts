@@ -29,6 +29,7 @@ export const DEFAULT_CUSTOMIZATION: ThemeCustomization = {
   showSectionNumbers: true,
   showPhoto: true,
   photoShape: 'square',
+  themeColors: {},
 };
 
 export function createBlankResume(locale = 'en'): ResumeDocument {

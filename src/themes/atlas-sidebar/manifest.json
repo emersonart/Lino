@@ -16,5 +16,24 @@
     { "label": "Amber Ochre", "value": "#D97706" },
     { "label": "Teal Slate", "value": "#0F766E" },
     { "label": "Steel Blue", "value": "#2563EB" }
+  ],
+  "colorSlots": [
+    {
+      "key": "sidebarBg",
+      "label": "Sidebar background",
+      "labels": {
+        "en": "Sidebar background",
+        "pt-BR": "Fundo da barra lateral",
+        "es": "Fondo de barra lateral"
+      },
+      "defaultValue": "#161920",
+      "presets": [
+        { "label": "Linotype Dark", "value": "#161920" },
+        { "label": "Midnight Navy", "value": "#132338" },
+        { "label": "Forest Ink", "value": "#142824" },
+        { "label": "Warm Charcoal", "value": "#24201E" },
+        { "label": "Light Mist", "value": "#F2F4F7" }
+      ]
+    }
   ]
 }
