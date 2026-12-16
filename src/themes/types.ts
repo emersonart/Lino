@@ -14,6 +14,14 @@ export interface ThemeAccentPreset {
   value: string;
 }
 
+export interface ThemeColorSlot {
+  key: string;
+  label: string;
+  labels?: Record<string, string>;
+  defaultValue: string;
+  presets?: ThemeAccentPreset[];
+}
+
 export interface ThemeManifest {
   id: string;
   name: string;
@@ -28,6 +36,7 @@ export interface ThemeManifest {
   defaultDensity: DensityOption;
   defaultShowSectionNumbers: boolean;
   accentPresets: ThemeAccentPreset[];
+  colorSlots?: ThemeColorSlot[];
 }
 
 export interface ThemeRenderProps {

@@ -55,6 +55,8 @@ interface ResumeStoreState {
 
   // Customization
   updateCustomization: (patch: Partial<ThemeCustomization>) => void;
+  setThemeColorSlot: (themeId: string, slotKey: string, value: string) => void;
+  resetThemeColorSlots: (themeId: string) => void;
 
   // History
   undo: () => void;
@@ -172,6 +174,36 @@ export const useResumeStore = create<ResumeStoreState>()(
         set((state) => ({
           customization: { ...state.customization, ...patch },
         })),
+
+      setThemeColorSlot: (themeId, slotKey, value) =>
+        set((state) => {
+          const prevAll = state.customization.themeColors ?? {};
+          const prevTheme = prevAll[themeId] ?? {};
+          return {
+            customization: {
+              ...state.customization,
+              themeColors: {
+                ...prevAll,
+                [themeId]: {
+                  ...prevTheme,
+                  [slotKey]: value,
+                },
+              },
+            },
+          };
+        }),
+
+      resetThemeColorSlots: (themeId) =>
+        set((state) => {
+          const nextAll = { ...(state.customization.themeColors ?? {}) };
+          delete nextAll[themeId];
+          return {
+            customization: {
+              ...state.customization,
+              themeColors: nextAll,
+            },
+          };
+        }),
 
       undo: () =>
         set((state) => {
