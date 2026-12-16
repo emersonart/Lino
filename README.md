@@ -96,7 +96,7 @@ Want to contribute a new theme? Read the **[Theme Authoring Guide](docs/THEMES.m
 - Node.js `>= 22.13` (Node 24 LTS recommended)
 - npm `>= 10`
 
-### Setup & Run
+### Setup & Run (Without Docker)
 
 ```bash
 git clone https://github.com/emersonart/Lino.git
@@ -104,6 +104,18 @@ cd Lino
 npm install
 npm run dev
 ```
+
+For production static hosting without Docker, build `dist/` with `npm run build` and serve it with any web server (Nginx, Caddy, Cloudflare Pages, Netlify, Vercel).
+
+### Optional: Docker Deployment
+
+Lino includes a multi-stage, non-root, read-only Nginx container with strict security headers and `/healthz`:
+
+```bash
+docker compose up -d --build
+```
+
+Access the app on `http://localhost:8080` (override port with `LINO_PORT=3000 docker compose up -d`). Place it behind a TLS/HTTPS reverse proxy (Caddy, Traefik, or Nginx) when exposing to the public internet.
 
 ### Available Scripts
 

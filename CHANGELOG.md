@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.5.0] - 2026-12-16
+
+### Security & Deployment
+- Added strict client-side import/input sanitization (`src/core/utils/sanitize.ts`) blocking unsafe image data URLs (`svg+xml`, `javascript:`, remote URLs), invalid CSS color values, oversized files, and prototype-pollution keys in `.lino.json` imports.
+- Added optional non-root, read-only Docker deployment (`Dockerfile`, `docker-compose.yml`, `docker/nginx.conf`, `.dockerignore`) with CSP and security headers, plus documentation in `README.md`, `README.pt-BR.md`, `README.es.md`, and `SECURITY.md`.
+
 ## [1.4.0] - 2026-12-16
 
 ### Added

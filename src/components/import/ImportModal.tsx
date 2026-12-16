@@ -18,6 +18,7 @@ import {
   type DetectedResumeBlock,
 } from '../../core/parser/resumeParser';
 import { useResumeStore } from '../../core/store/useResumeStore';
+import { MAX_IMPORT_FILE_BYTES } from '../../core/utils/sanitize';
 import { getResumeHeading } from '../../i18n/registry';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -82,6 +83,11 @@ export const ImportModal: React.FC<ImportModalProps> = ({
     setErrorMsg(null);
     setBlocks([]);
     setFileInfo(null);
+
+    if (file.size > MAX_IMPORT_FILE_BYTES) {
+      setErrorMsg(t('ui.importModal.invalidProject'));
+      return;
+    }
 
     const lower = file.name.toLowerCase();
 
